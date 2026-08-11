@@ -1,0 +1,1410 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Ag Business Advisor Revenue Model - Interactive Calculator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --aba-navy: #07385c;
+    --aba-navy-deep: #042f50;
+    --aba-blue: #2fa2ea;
+    --aba-teal: #003833;
+    --aba-gray: #f9fafb;
+    --aba-ink: #333333;
+    --aba-muted: rgba(51, 51, 51, 0.72);
+    --aba-border: #dfe6ea;
+
+    --ag-green: var(--aba-teal);
+    --ag-green-dark: var(--aba-teal);
+    --ag-green-soft: #e9f5fd;
+    --ag-gold: var(--aba-blue);
+    --ag-soil: var(--aba-navy);
+    --ag-sky: var(--aba-blue);
+    --ag-ink: var(--aba-ink);
+    --bg: #ffffff;
+    --panel: #ffffff;
+    --panel-2: var(--aba-gray);
+    --panel-3: #ffffff;
+    --line: var(--aba-border);
+    --text: var(--ag-ink);
+    --muted: var(--aba-muted);
+    --accent: var(--aba-blue);
+    --accent-2: var(--aba-navy);
+    --input: var(--aba-teal);
+    --good: var(--aba-blue);
+    --warn: #9f6a10;
+    --danger: #b34232;
+    --font-heading: "Montserrat", "Helvetica Neue", Arial, sans-serif;
+    --font-body: "Libre Baskerville", Georgia, serif;
+    --font-ui: "Montserrat", "Helvetica Neue", Arial, sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 14px;
+    line-height: 1.55;
+  }
+
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: var(--aba-navy);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    padding: 18px 34px;
+  }
+
+  .header-bar {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    min-height: 50px;
+  }
+
+  .wordmark {
+    display: flex;
+    align-items: center;
+    padding-right: 20px;
+    border-right: 1px solid rgba(255, 255, 255, 0.22);
+    flex: 0 0 auto;
+  }
+
+  .wordmark img {
+    display: block;
+    width: 191px;
+    height: auto;
+  }
+
+  header h1 {
+    margin: 0;
+    color: #ffffff;
+    font-family: var(--font-heading);
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  header .sub {
+    margin-top: 2px;
+    color: rgba(255, 255, 255, 0.78);
+    font-size: 13px;
+  }
+
+  .container {
+    display: grid;
+    grid-template-columns: 420px 1fr;
+    min-height: calc(100vh - 77px);
+  }
+
+  .sidebar {
+    position: sticky;
+    top: 77px;
+    align-self: start;
+    max-height: calc(100vh - 77px);
+    overflow-y: auto;
+    background: var(--aba-gray);
+    border-right: 1px solid var(--line);
+    padding: 16px 18px 80px;
+  }
+
+  .main {
+    padding: 22px 28px 80px;
+    overflow-x: auto;
+  }
+
+  .scenario-bar {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+
+  .actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 14px;
+  }
+
+  button {
+    font: inherit;
+  }
+
+  .scenario-btn,
+  .reset-btn,
+  .tab-btn {
+    border: 1px solid var(--line);
+    background: #ffffff;
+    color: var(--text);
+    border-radius: 0;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s, color 0.15s;
+    font-family: var(--font-heading);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .scenario-btn {
+    padding: 8px 10px;
+    font-size: 10px;
+    font-weight: 700;
+  }
+
+  .scenario-btn:hover,
+  .reset-btn:hover,
+  .tab-btn:hover {
+    border-color: #bcb59f;
+    background: #edf7fe;
+  }
+
+  .scenario-btn.active,
+  .tab-btn.active {
+    color: #fff;
+    border-color: var(--aba-blue);
+    background: var(--aba-blue);
+  }
+
+  .reset-btn {
+    background: transparent;
+    color: var(--aba-navy);
+    padding: 5px 9px;
+    font-size: 10px;
+  }
+
+  .group {
+    margin-bottom: 16px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 0;
+    overflow: hidden;
+  }
+
+  .group-header {
+    padding: 10px 12px;
+    background: var(--aba-navy);
+    border-bottom: 1px solid var(--line);
+    color: #ffffff;
+    font-family: var(--font-heading);
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+  }
+
+  .group-body {
+    padding: 10px 12px 12px;
+  }
+
+  .row {
+    display: grid;
+    grid-template-columns: 1fr 110px;
+    gap: 8px;
+    align-items: center;
+    padding: 4px 0;
+  }
+
+  .row label,
+  .year-row label {
+    font-size: 12px;
+    color: var(--text);
+  }
+
+  .unit {
+    color: var(--muted);
+    font-size: 11px;
+    margin-left: 4px;
+  }
+
+  input[type="number"],
+  input[type="text"] {
+    width: 100%;
+    border: 1px solid var(--line);
+    background: #fff;
+    color: var(--input);
+    border-radius: 0;
+    padding: 5px 8px;
+    font-family: var(--font-ui);
+    font-size: 12px;
+    text-align: right;
+  }
+
+  input[type="text"] {
+    text-align: left;
+  }
+
+  input[type="number"]:focus,
+  input[type="text"]:focus {
+    outline: none;
+    border-color: var(--ag-green);
+  }
+
+  .year-grid {
+    display: grid;
+    grid-template-columns: minmax(120px, 1fr) repeat(5, minmax(48px, 1fr));
+    gap: 5px;
+    align-items: center;
+  }
+
+  .year-head {
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: 700;
+    text-align: right;
+    text-transform: uppercase;
+    font-family: var(--font-heading);
+  }
+
+  .year-row {
+    display: contents;
+  }
+
+  .year-row input {
+    padding: 4px 5px;
+    min-width: 0;
+  }
+
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin: 0 0 16px;
+  }
+
+  .tab-btn {
+    padding: 8px 12px;
+    font-size: 10px;
+    font-weight: 700;
+  }
+
+  .tab-panel {
+    display: none;
+  }
+
+  .tab-panel.active {
+    display: block;
+  }
+
+  .section {
+    margin-bottom: 28px;
+  }
+
+  .section h2 {
+    margin: 0 0 10px;
+    color: var(--aba-teal);
+    font-family: var(--font-heading);
+    font-size: 17px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+  }
+
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(180px, 1fr));
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+
+  .kpi-card {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 0;
+    padding: 13px 14px;
+    min-height: 88px;
+  }
+
+  .kpi-label {
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    font-family: var(--font-heading);
+  }
+
+  .kpi-value {
+    margin-top: 5px;
+    color: var(--aba-teal);
+    font-family: var(--font-heading);
+    font-size: 26px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .kpi-note {
+    color: var(--muted);
+    margin-top: 3px;
+    font-size: 12px;
+  }
+
+  .chart-wrap,
+  .panel {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 0;
+  }
+
+  .chart-wrap {
+    padding: 14px 14px 10px;
+    margin-bottom: 18px;
+  }
+
+  canvas {
+    width: 100%;
+    height: 320px;
+    display: block;
+  }
+
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 8px;
+    color: var(--muted);
+    font-size: 12px;
+  }
+
+  .legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .swatch {
+    width: 22px;
+    height: 3px;
+    border-radius: 99px;
+    display: inline-block;
+  }
+
+  .split {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .panel {
+    padding: 14px;
+  }
+
+  .panel h3 {
+    margin: 0 0 10px;
+    color: var(--aba-teal);
+    font-family: var(--font-heading);
+    font-size: 17px;
+    font-weight: 700;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: var(--font-ui);
+    font-size: 12px;
+    margin-bottom: 16px;
+  }
+
+  th,
+  td {
+    padding: 7px 10px;
+    border-bottom: 1px solid var(--line);
+    text-align: right;
+    vertical-align: middle;
+  }
+
+  th:first-child,
+  td:first-child {
+    text-align: left;
+  }
+
+  th {
+    background: var(--panel-2);
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    border-top: 1px solid var(--line);
+  }
+
+  td.num,
+  th.num {
+    font-variant-numeric: tabular-nums;
+  }
+
+  tr.subtotal td {
+    background: #edf7fe;
+    font-weight: 700;
+  }
+
+  tr.total td {
+    background: var(--ag-green-soft);
+    border-top: 2px solid var(--aba-blue);
+    color: var(--aba-teal);
+    font-weight: 800;
+  }
+
+  tr.warn td {
+    color: var(--warn);
+  }
+
+  tr.negative td.num {
+    color: var(--danger);
+  }
+
+  .editable-table input[type="number"],
+  .editable-table input[type="text"] {
+    padding: 4px 6px;
+  }
+
+  .editable-table input[type="number"] {
+    min-width: 76px;
+  }
+
+  .editable-table input[type="text"] {
+    min-width: 180px;
+  }
+
+  .group-pill {
+    display: inline-block;
+    border-radius: 0;
+    padding: 3px 7px;
+    background: #edf7fe;
+    color: var(--aba-navy);
+    font-family: var(--font-heading);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .note-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .note-list {
+    margin: 0;
+    padding-left: 17px;
+  }
+
+  .note-list li {
+    margin: 7px 0;
+  }
+
+  .muted {
+    color: var(--muted);
+  }
+
+  .table-responsive {
+    overflow-x: auto;
+  }
+
+  @media (max-width: 1120px) {
+    .container {
+      grid-template-columns: 1fr;
+    }
+
+    .sidebar {
+      position: static;
+      max-height: none;
+      border-right: none;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .kpi-grid {
+      grid-template-columns: repeat(2, minmax(180px, 1fr));
+    }
+  }
+
+  @media (max-width: 1350px) {
+    .split {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 720px) {
+    header {
+      padding: 12px 14px;
+    }
+
+    .header-bar {
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .wordmark {
+      padding-right: 0;
+      border-right: none;
+    }
+
+    .container {
+      min-height: auto;
+    }
+
+    .main,
+    .sidebar {
+      padding-left: 14px;
+      padding-right: 14px;
+    }
+
+    .kpi-grid,
+    .split,
+    .note-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .year-grid {
+      grid-template-columns: minmax(94px, 1fr) repeat(5, minmax(43px, 1fr));
+      gap: 4px;
+    }
+
+    .year-row input {
+      font-size: 11px;
+      padding-left: 3px;
+      padding-right: 3px;
+    }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="header-bar">
+    <div class="wordmark" aria-label="Ag Business Advisor">
+      <img src="https://agbusinessadvisor.com/wp-content/uploads/2026/03/cropped-CLUTCH-Ag-Business-Advisor-Logo_Color-Reversed.png" alt="Ag Business Advisor">
+    </div>
+    <div>
+      <h1>Revenue Model Calculator</h1>
+      <div class="sub">Micro-publishing model for sales agronomists, CCAs, PCAs, and ag retail influencers</div>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+  <aside class="sidebar">
+    <div class="scenario-bar" id="scenarioBar"></div>
+    <div class="actions">
+      <button type="button" class="reset-btn" id="resetBtn">Reset Target</button>
+    </div>
+    <div id="assumptionInputs"></div>
+  </aside>
+
+  <main class="main">
+    <nav class="tabs" aria-label="Calculator views">
+      <button type="button" class="tab-btn active" data-tab="overview">Overview</button>
+      <button type="button" class="tab-btn" data-tab="audience">Audience Funnel</button>
+      <button type="button" class="tab-btn" data-tab="packages">Packages</button>
+      <button type="button" class="tab-btn" data-tab="revenue">Revenue</button>
+      <button type="button" class="tab-btn" data-tab="costs">Costs</button>
+      <button type="button" class="tab-btn" data-tab="roi">ROI</button>
+      <button type="button" class="tab-btn" data-tab="notes">Model Notes</button>
+    </nav>
+
+    <section class="tab-panel active" id="tab-overview">
+      <div class="kpi-grid" id="kpiGrid"></div>
+      <div class="chart-wrap">
+        <canvas id="mainChart" aria-label="Five year revenue, costs, EBITDA, and cumulative cash flow chart"></canvas>
+        <div class="legend">
+          <span class="legend-item"><span class="swatch" style="background: #003833"></span>Revenue</span>
+          <span class="legend-item"><span class="swatch" style="background: #8799a6"></span>Total Costs</span>
+          <span class="legend-item"><span class="swatch" style="background: #2fa2ea"></span>EBITDA</span>
+          <span class="legend-item"><span class="swatch" style="background: #07385c"></span>Cumulative Cash Flow</span>
+        </div>
+      </div>
+      <div class="split">
+        <div class="panel">
+          <h3>Revenue by Stream</h3>
+          <div id="overviewRevenue"></div>
+        </div>
+        <div class="panel">
+          <h3>Audience Snapshot</h3>
+          <div id="overviewAudience"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tab-panel" id="tab-audience">
+      <div class="section">
+        <h2>Audience Funnel</h2>
+        <div id="audienceTable"></div>
+      </div>
+    </section>
+
+    <section class="tab-panel" id="tab-packages">
+      <div class="section">
+        <h2>Sponsor and Product Packages</h2>
+        <div class="table-responsive" id="packageEditor"></div>
+      </div>
+    </section>
+
+    <section class="tab-panel" id="tab-revenue">
+      <div class="section">
+        <h2>Revenue Detail</h2>
+        <div id="revenueDetail"></div>
+      </div>
+    </section>
+
+    <section class="tab-panel" id="tab-costs">
+      <div class="section">
+        <h2>Cost Model</h2>
+        <div class="table-responsive" id="costEditor"></div>
+        <div id="costSummary"></div>
+      </div>
+    </section>
+
+    <section class="tab-panel" id="tab-roi">
+      <div class="section">
+        <h2>ROI and Cash Flow</h2>
+        <div id="roiTable"></div>
+      </div>
+    </section>
+
+    <section class="tab-panel" id="tab-notes">
+      <div class="note-grid">
+        <div class="panel">
+          <h3>Default Model Point of View</h3>
+          <ul class="note-list">
+            <li>The first monetization unlock is moving the 20,000 acquired contacts into a consented, repeat-engaged audience.</li>
+            <li>The audience product stays free in the base case. Paid Pro and CEU-style revenue are modeled as later optional upside.</li>
+            <li>Sponsor value comes from influence density, not raw reach. The best packages should sell access to trusted agronomist and PCA attention.</li>
+            <li>Early sponsor targets should start with crop protection, seed, biologicals, fertility, precision ag, software, finance, and equipment categories.</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3>Open Questions to Tighten Defaults</h3>
+          <ul class="note-list">
+            <li>What share of the 20,000 contact database is deliverable, current, and directly tied to sales agronomists / CCAs / PCAs?</li>
+            <li>What definition should count as "active": opens, clicks, site visits, replies, webinar attendance, or named advisor engagement?</li>
+            <li>How many sponsor packages can the team realistically sell in the first two quarters after launch?</li>
+            <li>When should CEU accreditation move from future option to modeled product: Year 3, Year 4, or Year 5?</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+const YEARS = [1, 2, 3, 4, 5];
+const STORE_KEY = "agBusinessAdvisorRevenueModel:v1";
+
+const scenarios = {
+  conservative: {
+    label: "Conservative",
+    audience: {
+      initialContacts: 20000,
+      validEmailRate: 0.82,
+      contactGrowth: [0.00, 0.08, 0.07, 0.06, 0.05],
+      consentRamp: [0.10, 0.18, 0.26, 0.34, 0.42],
+      activeRate: [0.25, 0.27, 0.28, 0.30, 0.32],
+      highlyEngagedRate: [0.08, 0.10, 0.12, 0.14, 0.16],
+      panelQualifiedRate: [0.12, 0.15, 0.18, 0.20, 0.22]
+    },
+    monetization: {
+      proArpu: 149,
+      proConversion: [0.00, 0.00, 0.002, 0.010, 0.020],
+      ceuArpu: 499,
+      ceuConversion: [0.00, 0.00, 0.000, 0.002, 0.006],
+      ceuReadiness: [0.00, 0.00, 0.00, 0.25, 0.50],
+      contingencyRate: 0.10
+    },
+    packages: [
+      { group: "Media Sponsorship", name: "Weekly Market Pulse Sponsor", price: 5000, units: [1, 3, 6, 10, 14] },
+      { group: "Media Sponsorship", name: "Thought Leadership Newsletter Sponsor", price: 4500, units: [1, 3, 6, 10, 14] },
+      { group: "Media Sponsorship", name: "Website + Social Visibility Bundle", price: 3000, units: [1, 3, 6, 10, 15] },
+      { group: "Media Sponsorship", name: "Annual Category Partner", price: 30000, units: [0, 0, 1, 2, 3] },
+      { group: "Webinars & Education", name: "Sponsored Webinar", price: 12000, units: [0, 1, 3, 5, 7] },
+      { group: "Webinars & Education", name: "Business Skills Program Sponsor", price: 20000, units: [0, 0, 1, 2, 3] },
+      { group: "Research & Panels", name: "Advisor Research Pulse", price: 25000, units: [0, 0, 1, 3, 5] },
+      { group: "Research & Panels", name: "Advisor Panel Activation", price: 15000, units: [0, 0, 1, 2, 4] },
+      { group: "Audio / Video", name: "Podcast or Video Sponsor Bundle", price: 7000, units: [0, 0, 2, 4, 8] },
+      { group: "Roundtables & Events", name: "Virtual Roundtable Sponsor", price: 10000, units: [0, 0, 1, 3, 6] }
+    ],
+    costs: [
+      { name: "Editorial & research", amounts: [90000, 120000, 150000, 175000, 200000] },
+      { name: "Audience ops / CRM / email", amounts: [25000, 35000, 45000, 55000, 65000] },
+      { name: "Website / product / data dashboard", amounts: [30000, 45000, 60000, 75000, 90000] },
+      { name: "Design / brand / creative", amounts: [20000, 25000, 30000, 35000, 40000] },
+      { name: "Sales & sponsorship development", amounts: [25000, 55000, 85000, 115000, 145000] },
+      { name: "Contributor / expert network", amounts: [15000, 25000, 40000, 55000, 70000] },
+      { name: "AI tooling & automation", amounts: [10000, 15000, 20000, 25000, 30000] },
+      { name: "Audio / video production", amounts: [0, 10000, 25000, 40000, 55000] },
+      { name: "Webinar / event operations", amounts: [5000, 15000, 30000, 45000, 60000] },
+      { name: "CEU / program development", amounts: [0, 0, 10000, 25000, 45000] },
+      { name: "G&A / legal / compliance", amounts: [15000, 20000, 25000, 35000, 45000] }
+    ]
+  },
+  target: {
+    label: "Target",
+    audience: {
+      initialContacts: 20000,
+      validEmailRate: 0.85,
+      contactGrowth: [0.00, 0.15, 0.12, 0.10, 0.08],
+      consentRamp: [0.18, 0.32, 0.45, 0.58, 0.68],
+      activeRate: [0.35, 0.38, 0.41, 0.43, 0.45],
+      highlyEngagedRate: [0.12, 0.15, 0.18, 0.20, 0.22],
+      panelQualifiedRate: [0.20, 0.25, 0.28, 0.30, 0.32]
+    },
+    monetization: {
+      proArpu: 199,
+      proConversion: [0.00, 0.00, 0.015, 0.035, 0.050],
+      ceuArpu: 599,
+      ceuConversion: [0.00, 0.00, 0.002, 0.008, 0.015],
+      ceuReadiness: [0.00, 0.00, 0.25, 0.60, 1.00],
+      contingencyRate: 0.10
+    },
+    packages: [
+      { group: "Media Sponsorship", name: "Weekly Market Pulse Sponsor", price: 7500, units: [2, 6, 12, 18, 24] },
+      { group: "Media Sponsorship", name: "Thought Leadership Newsletter Sponsor", price: 6000, units: [3, 8, 14, 22, 32] },
+      { group: "Media Sponsorship", name: "Website + Social Visibility Bundle", price: 4000, units: [3, 8, 15, 25, 40] },
+      { group: "Media Sponsorship", name: "Annual Category Partner", price: 45000, units: [0, 1, 2, 4, 6] },
+      { group: "Webinars & Education", name: "Sponsored Webinar", price: 18000, units: [1, 3, 6, 10, 14] },
+      { group: "Webinars & Education", name: "Business Skills Program Sponsor", price: 30000, units: [0, 1, 2, 4, 6] },
+      { group: "Research & Panels", name: "Advisor Research Pulse", price: 35000, units: [0, 1, 4, 8, 12] },
+      { group: "Research & Panels", name: "Advisor Panel Activation", price: 20000, units: [0, 1, 3, 6, 9] },
+      { group: "Audio / Video", name: "Podcast or Video Sponsor Bundle", price: 10000, units: [0, 3, 8, 14, 22] },
+      { group: "Roundtables & Events", name: "Virtual Roundtable Sponsor", price: 15000, units: [0, 2, 5, 8, 12] }
+    ],
+    costs: [
+      { name: "Editorial & research", amounts: [140000, 180000, 220000, 260000, 300000] },
+      { name: "Audience ops / CRM / email", amounts: [35000, 55000, 75000, 95000, 115000] },
+      { name: "Website / product / data dashboard", amounts: [40000, 65000, 90000, 120000, 150000] },
+      { name: "Design / brand / creative", amounts: [30000, 35000, 45000, 55000, 65000] },
+      { name: "Sales & sponsorship development", amounts: [40000, 90000, 140000, 190000, 240000] },
+      { name: "Contributor / expert network", amounts: [25000, 45000, 70000, 95000, 120000] },
+      { name: "AI tooling & automation", amounts: [15000, 25000, 35000, 45000, 55000] },
+      { name: "Audio / video production", amounts: [0, 20000, 45000, 70000, 95000] },
+      { name: "Webinar / event operations", amounts: [10000, 25000, 50000, 75000, 100000] },
+      { name: "CEU / program development", amounts: [0, 0, 25000, 55000, 85000] },
+      { name: "G&A / legal / compliance", amounts: [20000, 30000, 45000, 60000, 75000] }
+    ]
+  },
+  upside: {
+    label: "Upside",
+    audience: {
+      initialContacts: 20000,
+      validEmailRate: 0.88,
+      contactGrowth: [0.00, 0.22, 0.18, 0.14, 0.12],
+      consentRamp: [0.25, 0.45, 0.60, 0.75, 0.85],
+      activeRate: [0.40, 0.44, 0.48, 0.52, 0.55],
+      highlyEngagedRate: [0.15, 0.20, 0.25, 0.28, 0.30],
+      panelQualifiedRate: [0.22, 0.27, 0.32, 0.35, 0.38]
+    },
+    monetization: {
+      proArpu: 249,
+      proConversion: [0.00, 0.005, 0.025, 0.055, 0.080],
+      ceuArpu: 899,
+      ceuConversion: [0.00, 0.00, 0.006, 0.018, 0.030],
+      ceuReadiness: [0.00, 0.00, 0.40, 0.75, 1.00],
+      contingencyRate: 0.10
+    },
+    packages: [
+      { group: "Media Sponsorship", name: "Weekly Market Pulse Sponsor", price: 10000, units: [4, 12, 24, 36, 48] },
+      { group: "Media Sponsorship", name: "Thought Leadership Newsletter Sponsor", price: 8500, units: [5, 14, 28, 42, 60] },
+      { group: "Media Sponsorship", name: "Website + Social Visibility Bundle", price: 6000, units: [5, 14, 28, 45, 70] },
+      { group: "Media Sponsorship", name: "Annual Category Partner", price: 90000, units: [0, 2, 5, 8, 12] },
+      { group: "Webinars & Education", name: "Sponsored Webinar", price: 25000, units: [2, 6, 12, 20, 30] },
+      { group: "Webinars & Education", name: "Business Skills Program Sponsor", price: 50000, units: [0, 2, 5, 9, 14] },
+      { group: "Research & Panels", name: "Advisor Research Pulse", price: 60000, units: [0, 3, 9, 16, 25] },
+      { group: "Research & Panels", name: "Advisor Panel Activation", price: 35000, units: [0, 2, 8, 15, 24] },
+      { group: "Audio / Video", name: "Podcast or Video Sponsor Bundle", price: 15000, units: [0, 6, 16, 30, 50] },
+      { group: "Roundtables & Events", name: "Virtual Roundtable Sponsor", price: 25000, units: [0, 4, 10, 18, 28] }
+    ],
+    costs: [
+      { name: "Editorial & research", amounts: [180000, 240000, 320000, 400000, 480000] },
+      { name: "Audience ops / CRM / email", amounts: [50000, 80000, 115000, 150000, 190000] },
+      { name: "Website / product / data dashboard", amounts: [60000, 100000, 150000, 210000, 280000] },
+      { name: "Design / brand / creative", amounts: [40000, 55000, 75000, 95000, 120000] },
+      { name: "Sales & sponsorship development", amounts: [80000, 160000, 260000, 390000, 520000] },
+      { name: "Contributor / expert network", amounts: [40000, 80000, 130000, 190000, 260000] },
+      { name: "AI tooling & automation", amounts: [20000, 35000, 55000, 75000, 95000] },
+      { name: "Audio / video production", amounts: [10000, 45000, 95000, 150000, 220000] },
+      { name: "Webinar / event operations", amounts: [20000, 55000, 110000, 175000, 260000] },
+      { name: "CEU / program development", amounts: [0, 15000, 60000, 115000, 180000] },
+      { name: "G&A / legal / compliance", amounts: [30000, 50000, 80000, 115000, 160000] }
+    ]
+  }
+};
+
+let currentScenario = "target";
+let state = loadState();
+let activeTab = "overview";
+
+function clone(value) {
+  return JSON.parse(JSON.stringify(value));
+}
+
+function loadState() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORE_KEY));
+    if (saved && saved.audience && saved.packages && saved.costs) return mergeDefaults(clone(scenarios.target), saved);
+  } catch (error) {
+    localStorage.removeItem(STORE_KEY);
+  }
+  return clone(scenarios.target);
+}
+
+function mergeDefaults(base, saved) {
+  const output = Array.isArray(base) ? base.slice() : { ...base };
+  Object.keys(saved || {}).forEach((key) => {
+    if (Array.isArray(saved[key])) {
+      output[key] = saved[key];
+    } else if (saved[key] && typeof saved[key] === "object" && base[key] && typeof base[key] === "object" && !Array.isArray(base[key])) {
+      output[key] = mergeDefaults(base[key], saved[key]);
+    } else {
+      output[key] = saved[key];
+    }
+  });
+  return output;
+}
+
+function persist() {
+  localStorage.setItem(STORE_KEY, JSON.stringify(state));
+}
+
+function getByPath(path) {
+  return path.split(".").reduce((obj, key) => obj[key], state);
+}
+
+function setByPath(path, value) {
+  const parts = path.split(".");
+  const last = parts.pop();
+  const target = parts.reduce((obj, key) => obj[key], state);
+  target[last] = value;
+}
+
+function escapeHtml(value) {
+  return String(value)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function formatInputValue(value, kind) {
+  if (kind === "percent") return round(value * 100, 2);
+  if (kind === "currency" || kind === "number") return round(value, 2);
+  return value;
+}
+
+function round(value, places) {
+  const factor = Math.pow(10, places);
+  return Math.round((Number(value) + Number.EPSILON) * factor) / factor;
+}
+
+const fmt = {
+  dollars(value) {
+    return new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 }).format(value);
+  },
+  compactDollars(value) {
+    return new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", notation: "compact", maximumFractionDigits: 1 }).format(value);
+  },
+  whole(value) {
+    return new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 }).format(value);
+  },
+  one(value) {
+    return new Intl.NumberFormat("en-US", { maximumFractionDigits: 1 }).format(value);
+  },
+  percent(value) {
+    return `${round(value * 100, 1)}%`;
+  }
+};
+
+function compute() {
+  const contacts = [];
+  const validContacts = [];
+  const consented = [];
+  const active = [];
+  const highlyEngaged = [];
+  const panelQualified = [];
+
+  YEARS.forEach((_, i) => {
+    contacts[i] = i === 0
+      ? state.audience.initialContacts
+      : contacts[i - 1] * (1 + state.audience.contactGrowth[i]);
+    validContacts[i] = contacts[i] * state.audience.validEmailRate;
+    consented[i] = validContacts[i] * state.audience.consentRamp[i];
+    active[i] = consented[i] * state.audience.activeRate[i];
+    highlyEngaged[i] = consented[i] * state.audience.highlyEngagedRate[i];
+    panelQualified[i] = highlyEngaged[i] * state.audience.panelQualifiedRate[i];
+  });
+
+  const packageRows = state.packages.map((pkg) => ({
+    group: pkg.group,
+    name: pkg.name,
+    price: pkg.price,
+    revenue: pkg.units.map((units) => units * pkg.price),
+    units: pkg.units
+  }));
+
+  const groupRevenue = {};
+  packageRows.forEach((row) => {
+    groupRevenue[row.group] = groupRevenue[row.group] || [0, 0, 0, 0, 0];
+    row.revenue.forEach((value, i) => {
+      groupRevenue[row.group][i] += value;
+    });
+  });
+
+  const proRevenue = YEARS.map((_, i) => active[i] * state.monetization.proConversion[i] * state.monetization.proArpu);
+  const ceuRevenue = YEARS.map((_, i) =>
+    active[i] * state.monetization.ceuConversion[i] * state.monetization.ceuArpu * state.monetization.ceuReadiness[i]
+  );
+
+  groupRevenue["Paid Pro / CEU"] = proRevenue.map((value, i) => value + ceuRevenue[i]);
+
+  const totalRevenue = YEARS.map((_, i) =>
+    Object.values(groupRevenue).reduce((sum, arr) => sum + arr[i], 0)
+  );
+
+  const baseCosts = YEARS.map((_, i) =>
+    state.costs.reduce((sum, item) => sum + Number(item.amounts[i] || 0), 0)
+  );
+  const contingency = baseCosts.map((value) => value * state.monetization.contingencyRate);
+  const totalCosts = baseCosts.map((value, i) => value + contingency[i]);
+  const ebitda = totalRevenue.map((value, i) => value - totalCosts[i]);
+  const cumulativeCash = [];
+  ebitda.forEach((value, i) => {
+    cumulativeCash[i] = value + (cumulativeCash[i - 1] || 0);
+  });
+  const cumulativeCost = [];
+  totalCosts.forEach((value, i) => {
+    cumulativeCost[i] = value + (cumulativeCost[i - 1] || 0);
+  });
+  const roi = cumulativeCash.map((value, i) => cumulativeCost[i] ? value / cumulativeCost[i] : 0);
+  const sponsorPackages = YEARS.map((_, i) => state.packages.reduce((sum, pkg) => sum + Number(pkg.units[i] || 0), 0));
+
+  const breakEvenIndex = cumulativeCash.findIndex((value) => value >= 0);
+
+  return {
+    contacts,
+    validContacts,
+    consented,
+    active,
+    highlyEngaged,
+    panelQualified,
+    packageRows,
+    groupRevenue,
+    proRevenue,
+    ceuRevenue,
+    totalRevenue,
+    baseCosts,
+    contingency,
+    totalCosts,
+    ebitda,
+    cumulativeCash,
+    cumulativeCost,
+    roi,
+    sponsorPackages,
+    breakEvenYear: breakEvenIndex >= 0 ? YEARS[breakEvenIndex] : null
+  };
+}
+
+function renderScenarios() {
+  const bar = document.getElementById("scenarioBar");
+  bar.innerHTML = Object.entries(scenarios).map(([key, scenario]) => `
+    <button type="button" class="scenario-btn ${key === currentScenario ? "active" : ""}" data-scenario="${key}">
+      ${scenario.label}
+    </button>
+  `).join("");
+}
+
+function inputRow(label, path, kind, unit = "") {
+  const value = getByPath(path);
+  return `
+    <div class="row">
+      <label>${label}${unit ? `<span class="unit">${unit}</span>` : ""}</label>
+      <input type="number" data-path="${path}" data-kind="${kind}" value="${formatInputValue(value, kind)}" step="${kind === "percent" ? "0.1" : "1"}">
+    </div>
+  `;
+}
+
+function yearArrayRow(label, path, kind) {
+  const values = getByPath(path);
+  return `
+    <div class="year-row">
+      <label>${label}</label>
+      ${values.map((value, i) => `
+        <input type="number" aria-label="${label} Year ${i + 1}" data-path="${path}.${i}" data-kind="${kind}" value="${formatInputValue(value, kind)}" step="${kind === "percent" ? "0.1" : "1"}">
+      `).join("")}
+    </div>
+  `;
+}
+
+function renderSidebar() {
+  document.getElementById("assumptionInputs").innerHTML = `
+    <div class="group">
+      <div class="group-header">Audience Database</div>
+      <div class="group-body">
+        ${inputRow("Starting contact database", "audience.initialContacts", "number")}
+        ${inputRow("Valid email rate", "audience.validEmailRate", "percent")}
+        <div class="year-grid" style="margin-top: 8px;">
+          <div></div>${YEARS.map((year) => `<div class="year-head">Y${year}</div>`).join("")}
+          ${yearArrayRow("Contact growth", "audience.contactGrowth", "percent")}
+          ${yearArrayRow("Consent / opt-in ramp", "audience.consentRamp", "percent")}
+          ${yearArrayRow("Monthly active rate", "audience.activeRate", "percent")}
+          ${yearArrayRow("Highly engaged rate", "audience.highlyEngagedRate", "percent")}
+          ${yearArrayRow("Panel qualified rate", "audience.panelQualifiedRate", "percent")}
+        </div>
+      </div>
+    </div>
+    <div class="group">
+      <div class="group-header">Later-Stage Paid Products</div>
+      <div class="group-body">
+        ${inputRow("Pro Advisor ARPU", "monetization.proArpu", "currency", "$")}
+        ${inputRow("CEU / business training ARPU", "monetization.ceuArpu", "currency", "$")}
+        <div class="year-grid" style="margin-top: 8px;">
+          <div></div>${YEARS.map((year) => `<div class="year-head">Y${year}</div>`).join("")}
+          ${yearArrayRow("Pro conversion of active", "monetization.proConversion", "percent")}
+          ${yearArrayRow("CEU conversion of active", "monetization.ceuConversion", "percent")}
+          ${yearArrayRow("CEU readiness factor", "monetization.ceuReadiness", "percent")}
+        </div>
+      </div>
+    </div>
+    <div class="group">
+      <div class="group-header">Cost Guardrail</div>
+      <div class="group-body">
+        ${inputRow("Contingency on operating cost", "monetization.contingencyRate", "percent")}
+      </div>
+    </div>
+  `;
+}
+
+function yearHeaders() {
+  return YEARS.map((year) => `<th class="num">Year ${year}</th>`).join("");
+}
+
+function moneyCells(values) {
+  return values.map((value) => `<td class="num">${fmt.dollars(value)}</td>`).join("");
+}
+
+function numberCells(values) {
+  return values.map((value) => `<td class="num">${fmt.whole(value)}</td>`).join("");
+}
+
+function percentCells(values) {
+  return values.map((value) => `<td class="num">${fmt.percent(value)}</td>`).join("");
+}
+
+function renderKpis(calc) {
+  const y5 = 4;
+  const breakEven = calc.breakEvenYear ? `Break-even in Year ${calc.breakEvenYear}` : "Not break-even by Year 5";
+  const activeVsDb = calc.contacts[y5] ? calc.active[y5] / calc.contacts[y5] : 0;
+  const kpis = [
+    { label: "Year 5 Revenue", value: fmt.compactDollars(calc.totalRevenue[y5]), note: `${fmt.dollars(calc.totalRevenue[y5])} modeled total` },
+    { label: "Year 5 EBITDA", value: fmt.compactDollars(calc.ebitda[y5]), note: `${fmt.percent(calc.ebitda[y5] / Math.max(calc.totalRevenue[y5], 1))} EBITDA margin` },
+    { label: "Consented Audience", value: fmt.whole(calc.consented[y5]), note: `${fmt.percent(calc.consented[y5] / Math.max(calc.validContacts[y5], 1))} of valid database` },
+    { label: "Active Advisors", value: fmt.whole(calc.active[y5]), note: `${fmt.percent(activeVsDb)} of total database` },
+    { label: "Highly Engaged", value: fmt.whole(calc.highlyEngaged[y5]), note: `${fmt.whole(calc.panelQualified[y5])} panel-qualified advisors` },
+    { label: "Sponsor Packages", value: fmt.whole(calc.sponsorPackages[y5]), note: "Annual package units sold in Year 5" },
+    { label: "Cumulative ROI", value: fmt.percent(calc.roi[y5]), note: `${fmt.dollars(calc.cumulativeCash[y5])} cumulative cash flow` },
+    { label: "Break-even", value: calc.breakEvenYear ? `Y${calc.breakEvenYear}` : "After Y5", note: breakEven }
+  ];
+
+  document.getElementById("kpiGrid").innerHTML = kpis.map((item) => `
+    <div class="kpi-card">
+      <div class="kpi-label">${item.label}</div>
+      <div class="kpi-value">${item.value}</div>
+      <div class="kpi-note">${item.note}</div>
+    </div>
+  `).join("");
+}
+
+function renderOverviewTables(calc) {
+  document.getElementById("overviewRevenue").innerHTML = `
+    <table>
+      <thead><tr><th>Stream</th>${yearHeaders()}</tr></thead>
+      <tbody>
+        ${Object.entries(calc.groupRevenue).map(([group, values]) => `
+          <tr><td>${group}</td>${moneyCells(values)}</tr>
+        `).join("")}
+        <tr class="total"><td>Total Revenue</td>${moneyCells(calc.totalRevenue)}</tr>
+      </tbody>
+    </table>
+  `;
+
+  document.getElementById("overviewAudience").innerHTML = `
+    <table>
+      <thead><tr><th>Metric</th>${yearHeaders()}</tr></thead>
+      <tbody>
+        <tr><td>Total contacts</td>${numberCells(calc.contacts)}</tr>
+        <tr><td>Valid email contacts</td>${numberCells(calc.validContacts)}</tr>
+        <tr><td>Consented audience</td>${numberCells(calc.consented)}</tr>
+        <tr><td>Monthly active advisors</td>${numberCells(calc.active)}</tr>
+        <tr><td>Highly engaged advisors</td>${numberCells(calc.highlyEngaged)}</tr>
+        <tr class="total"><td>Panel-qualified advisors</td>${numberCells(calc.panelQualified)}</tr>
+      </tbody>
+    </table>
+  `;
+}
+
+function renderAudience(calc) {
+  const activeShare = calc.active.map((value, i) => calc.contacts[i] ? value / calc.contacts[i] : 0);
+  document.getElementById("audienceTable").innerHTML = `
+    <table>
+      <thead><tr><th>Metric</th>${yearHeaders()}</tr></thead>
+      <tbody>
+        <tr><td>Total contact database</td>${numberCells(calc.contacts)}</tr>
+        <tr><td>Valid email contacts</td>${numberCells(calc.validContacts)}</tr>
+        <tr><td>Consented / opted-in audience</td>${numberCells(calc.consented)}</tr>
+        <tr><td>Monthly active advisors</td>${numberCells(calc.active)}</tr>
+        <tr><td>Active as % of total database</td>${percentCells(activeShare)}</tr>
+        <tr><td>Highly engaged advisors</td>${numberCells(calc.highlyEngaged)}</tr>
+        <tr class="total"><td>Advisor panel-qualified</td>${numberCells(calc.panelQualified)}</tr>
+      </tbody>
+    </table>
+  `;
+}
+
+function renderPackageEditor() {
+  document.getElementById("packageEditor").innerHTML = `
+    <table class="editable-table">
+      <thead>
+        <tr>
+          <th>Group</th>
+          <th>Package</th>
+          <th class="num">Price</th>
+          ${yearHeaders()}
+        </tr>
+      </thead>
+      <tbody>
+        ${state.packages.map((pkg, i) => `
+          <tr>
+            <td><span class="group-pill">${escapeHtml(pkg.group)}</span></td>
+            <td><input type="text" data-path="packages.${i}.name" data-kind="text" value="${escapeHtml(pkg.name)}"></td>
+            <td><input type="number" data-path="packages.${i}.price" data-kind="currency" value="${formatInputValue(pkg.price, "currency")}" step="100"></td>
+            ${pkg.units.map((unit, yearIndex) => `
+              <td><input type="number" data-path="packages.${i}.units.${yearIndex}" data-kind="number" value="${formatInputValue(unit, "number")}" step="1"></td>
+            `).join("")}
+          </tr>
+        `).join("")}
+      </tbody>
+    </table>
+  `;
+}
+
+function renderRevenueDetail(calc) {
+  const packageRows = calc.packageRows.map((row) => `
+    <tr>
+      <td>${escapeHtml(row.name)} <span class="unit">${escapeHtml(row.group)}</span></td>
+      ${moneyCells(row.revenue)}
+    </tr>
+  `).join("");
+
+  document.getElementById("revenueDetail").innerHTML = `
+    <table>
+      <thead><tr><th>Revenue Line</th>${yearHeaders()}</tr></thead>
+      <tbody>
+        ${packageRows}
+        <tr class="subtotal"><td>Pro Advisor Membership</td>${moneyCells(calc.proRevenue)}</tr>
+        <tr class="subtotal"><td>CEU / Business Training</td>${moneyCells(calc.ceuRevenue)}</tr>
+        <tr class="total"><td>Total Revenue</td>${moneyCells(calc.totalRevenue)}</tr>
+      </tbody>
+    </table>
+  `;
+}
+
+function renderCostEditor() {
+  document.getElementById("costEditor").innerHTML = `
+    <table class="editable-table">
+      <thead>
+        <tr>
+          <th>Cost Category</th>
+          ${yearHeaders()}
+        </tr>
+      </thead>
+      <tbody>
+        ${state.costs.map((item, i) => `
+          <tr>
+            <td><input type="text" data-path="costs.${i}.name" data-kind="text" value="${escapeHtml(item.name)}"></td>
+            ${item.amounts.map((amount, yearIndex) => `
+              <td><input type="number" data-path="costs.${i}.amounts.${yearIndex}" data-kind="currency" value="${formatInputValue(amount, "currency")}" step="1000"></td>
+            `).join("")}
+          </tr>
+        `).join("")}
+      </tbody>
+    </table>
+  `;
+}
+
+function renderCostSummary(calc) {
+  document.getElementById("costSummary").innerHTML = `
+    <table>
+      <thead><tr><th>Cost Summary</th>${yearHeaders()}</tr></thead>
+      <tbody>
+        <tr><td>Base operating costs</td>${moneyCells(calc.baseCosts)}</tr>
+        <tr><td>Contingency</td>${moneyCells(calc.contingency)}</tr>
+        <tr class="total"><td>Total Costs</td>${moneyCells(calc.totalCosts)}</tr>
+      </tbody>
+    </table>
+  `;
+}
+
+function renderRoi(calc) {
+  document.getElementById("roiTable").innerHTML = `
+    <table>
+      <thead><tr><th>Metric</th>${yearHeaders()}</tr></thead>
+      <tbody>
+        <tr><td>Total revenue</td>${moneyCells(calc.totalRevenue)}</tr>
+        <tr><td>Total costs</td>${moneyCells(calc.totalCosts)}</tr>
+        <tr class="${calc.ebitda.some((value) => value < 0) ? "negative" : ""}"><td>EBITDA</td>${moneyCells(calc.ebitda)}</tr>
+        <tr><td>Cumulative cash flow</td>${moneyCells(calc.cumulativeCash)}</tr>
+        <tr class="total"><td>Cumulative ROI</td>${percentCells(calc.roi)}</tr>
+      </tbody>
+    </table>
+  `;
+}
+
+function drawChart(calc) {
+  const canvas = document.getElementById("mainChart");
+  if (!canvas) return;
+  const rect = canvas.getBoundingClientRect();
+  const width = Math.max(rect.width, 320);
+  const height = 320;
+  const dpr = window.devicePixelRatio || 1;
+  canvas.width = width * dpr;
+  canvas.height = height * dpr;
+  const ctx = canvas.getContext("2d");
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, width, height);
+
+  const series = [
+    { name: "Revenue", values: calc.totalRevenue, color: "#003833" },
+    { name: "Costs", values: calc.totalCosts, color: "#8799a6" },
+    { name: "EBITDA", values: calc.ebitda, color: "#2fa2ea" },
+    { name: "Cumulative Cash", values: calc.cumulativeCash, color: "#07385c" }
+  ];
+
+  const values = series.flatMap((item) => item.values);
+  const maxValue = Math.max(...values, 0);
+  const minValue = Math.min(...values, 0);
+  const pad = { top: 18, right: 20, bottom: 34, left: 70 };
+  const plotW = width - pad.left - pad.right;
+  const plotH = height - pad.top - pad.bottom;
+  const range = Math.max(maxValue - minValue, 1);
+  const y = (value) => pad.top + (maxValue - value) / range * plotH;
+  const x = (i) => pad.left + (plotW / (YEARS.length - 1)) * i;
+
+  ctx.font = "12px Montserrat, Arial, sans-serif";
+  ctx.lineWidth = 1;
+  ctx.strokeStyle = "#dfe6ea";
+  ctx.fillStyle = "rgba(51, 51, 51, 0.72)";
+
+  const steps = 5;
+  for (let i = 0; i <= steps; i++) {
+    const value = minValue + range * (i / steps);
+    const yy = y(value);
+    ctx.beginPath();
+    ctx.moveTo(pad.left, yy);
+    ctx.lineTo(width - pad.right, yy);
+    ctx.stroke();
+    ctx.textAlign = "right";
+    ctx.fillText(fmt.compactDollars(value), pad.left - 8, yy + 4);
+  }
+
+  YEARS.forEach((year, i) => {
+    ctx.textAlign = "center";
+    ctx.fillStyle = "rgba(51, 51, 51, 0.72)";
+    ctx.fillText(`Y${year}`, x(i), height - 12);
+  });
+
+  series.forEach((item) => {
+    ctx.beginPath();
+    item.values.forEach((value, i) => {
+      if (i === 0) ctx.moveTo(x(i), y(value));
+      else ctx.lineTo(x(i), y(value));
+    });
+    ctx.strokeStyle = item.color;
+    ctx.lineWidth = 3;
+    ctx.stroke();
+
+    item.values.forEach((value, i) => {
+      ctx.beginPath();
+      ctx.arc(x(i), y(value), 4, 0, Math.PI * 2);
+      ctx.fillStyle = item.color;
+      ctx.fill();
+    });
+  });
+}
+
+function renderCalculated() {
+  const calc = compute();
+  renderKpis(calc);
+  renderOverviewTables(calc);
+  renderAudience(calc);
+  renderRevenueDetail(calc);
+  renderCostSummary(calc);
+  renderRoi(calc);
+  drawChart(calc);
+}
+
+function renderEverything() {
+  renderScenarios();
+  renderSidebar();
+  renderPackageEditor();
+  renderCostEditor();
+  renderCalculated();
+}
+
+function handleInput(event) {
+  const input = event.target;
+  const path = input.dataset.path;
+  if (!path) return;
+
+  let value;
+  if (input.dataset.kind === "text") value = input.value;
+  else if (input.dataset.kind === "percent") value = Number(input.value || 0) / 100;
+  else value = Number(input.value || 0);
+
+  setByPath(path, value);
+  persist();
+  renderCalculated();
+}
+
+function bindEvents() {
+  document.addEventListener("input", handleInput);
+
+  document.getElementById("scenarioBar").addEventListener("click", (event) => {
+    const button = event.target.closest("[data-scenario]");
+    if (!button) return;
+    currentScenario = button.dataset.scenario;
+    state = clone(scenarios[currentScenario]);
+    persist();
+    renderEverything();
+  });
+
+  document.getElementById("resetBtn").addEventListener("click", () => {
+    currentScenario = "target";
+    state = clone(scenarios.target);
+    persist();
+    renderEverything();
+  });
+
+  document.querySelector(".tabs").addEventListener("click", (event) => {
+    const button = event.target.closest("[data-tab]");
+    if (!button) return;
+    activeTab = button.dataset.tab;
+    document.querySelectorAll(".tab-btn").forEach((btn) => btn.classList.toggle("active", btn.dataset.tab === activeTab));
+    document.querySelectorAll(".tab-panel").forEach((panel) => panel.classList.toggle("active", panel.id === `tab-${activeTab}`));
+    if (activeTab === "overview") drawChart(compute());
+  });
+
+  window.addEventListener("resize", () => {
+    if (activeTab === "overview") drawChart(compute());
+  });
+}
+
+renderEverything();
+bindEvents();
+</script>
+</body>
+</html>
